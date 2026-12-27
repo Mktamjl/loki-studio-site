@@ -29,4 +29,19 @@ footer{padding:28px 0;font-size:14px;color:#a8b3cf}
 <div class="choice"><div class="side f" tabindex="0"><h3>Forgive</h3><p>End the fight by giving your enemy another chance.</p></div><div class="side r" tabindex="0"><h3>Revenge</h3><p>Refuse to forgive, and make your enemy pay.</p></div></div>
 <section id="about" class="w about"><h2>One studio, one storyteller.</h2><div><p>Loki Studio is led by B. Mouli Krishna, who created the game and story of Friend or Foe.</p><p>We care about fights that mean something: a clear reason to raise your sword, and a real decision when it is over.</p></div></section>
 <section id="contact" class="contact"><div class="w"><h2>Talk to us</h2><p>Send feedback, bug reports or collaboration ideas.</p><a class="mail" href="mailto:kmouli02885@gmail.com">kmouli02885@gmail.com</a></div></section>
-<footer class="w"><p>Friend or Foe does not collect personal data. Settings stay on your device. The web host may log visits. Cutscenes made with Google Flow.</p>&copy; 2026 Loki Studio</footer></body></html>
+<div class="w" style="display:flex;flex-wrap:wrap;justify-content:center;gap:3rem;text-align:center;padding-top:2rem;padding-bottom:2rem"><div><span id="vc" style="display:block;font-size:3.5rem;font-weight:800;line-height:1.1">–</span><span style="font-size:1.25rem">Visitors</span></div><div><span id="dc" style="display:block;font-size:3.5rem;font-weight:800;line-height:1.1">–</span><span style="font-size:1.25rem">Downloads</span></div></div>
+<script>
+(async()=>{
+const show=(id,n)=>document.getElementById(id).textContent=n.toLocaleString();
+try{
+let seen;try{seen=localStorage.getItem('ls-seen')}catch(e){}
+const r=await fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/mktamjl-loki-studio/visitors');
+if(r.ok){show('vc',(await r.json()).value);try{localStorage.setItem('ls-seen','1')}catch(e){}}
+}catch(e){}
+try{
+const r=await fetch('https://api.github.com/repos/Mktamjl/loki-studio-site/releases?per_page=100');
+if(r.ok){let n=0;for(const x of await r.json())for(const a of x.assets)if(/\.(apk|exe)$/i.test(a.name))n+=a.download_count;show('dc',n)}
+}catch(e){}
+})();
+</script>
+<footer class="w"><p>Friend or Foe does not collect personal data. Settings stay on your device. The web host may log visits. Visits are counted anonymously with Abacus; download totals come from GitHub. Cutscenes made with Google Flow.</p>&copy; 2026 Loki Studio</footer></body></html>
